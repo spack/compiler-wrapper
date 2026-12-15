@@ -303,6 +303,13 @@ vcheck_flags=""
 
 command="${0##*/}"
 
+# Check for hip/amdclang++ specifically to detect HIP language mode
+case "$0" in
+    */hip/amdclang++)
+        command="hip/amdclang++"
+        ;;
+esac
+
 # -x/--language overrides the language implied by argv0.  Note that this is
 # only applied for compiler drivers: for ld, -x means --discard-all, and for
 # cpp, changing the language must not turn preprocessing into compilation.
@@ -384,7 +391,7 @@ case "$command" in
                 debug_flags="-g"
                 vcheck_flags="${SPACK_ALWAYS_FFLAGS}"
                 ;;
-            hip|spackhip)
+            hip|spackhip|hip/amdclang++)
                 command="$SPACK_HIPCXX"
                 vdep="hip-lang"
                 comp="HIPCXX"
