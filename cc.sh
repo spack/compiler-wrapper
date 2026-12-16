@@ -406,6 +406,9 @@ if [ -z "$mode" ] || [ "$mode" = ld ]; then
     for arg in "$@"; do
         case $arg in
             -v|-V|--version|-dumpversion)
+                # skip vcheck shortcut when -v accompanies other arguments
+                # e.g., when the compiler points to mpicc
+                [ "$arg" = -v ] && [ "$#" -gt 1 ] && continue
                 mode=vcheck
                 break
                 ;;
